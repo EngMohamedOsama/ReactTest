@@ -1,35 +1,31 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import {useEffect, useState} from 'react'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+const Card = ({title}) => {
+    const [count, setCount] = useState(0)
+    return (<div className="card" onClick={() => setCount(count + 1)}>
+        <h2>Card Component {title} {count ? `- ${count}` : null}</h2>
+        <LikeButton title={title}/>
+    </div>)
 }
-
+const App = () => {
+    return (<div className="card-container">
+        <h2>Functional arrow component</h2>
+        <Card title="it takes two"/>
+        <Card title="albion online"/>
+        <Card title="mario cart"/>
+    </div>)
+}
+const LikeButton = ({title}) => {
+    const [hasLiked, setHasLiked] = useState(false)
+    useEffect(() => {
+        console.log(`${title} has been liked: ${hasLiked}`)
+    }, [hasLiked]);
+    useEffect(() => {
+        console.log('card has been rendered!')
+    }, []);
+    return (<button onClick={() => setHasLiked(!hasLiked)}>
+        {hasLiked ? '❤️' : '🤍'}
+    </button>)
+}
 export default App
